@@ -38,8 +38,9 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .dau{position:fixed;inset:0 0 auto;z-index:50;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(14px,3vw,28px);color:#fff;mix-blend-mode:difference}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
 .logo .cho-logo{width:36px;height:36px}
-/* logo E3 (o xanh, chu trang, cham do) nam NGOAI .dau: .dau co mix-blend difference se doi mau logo (anh 07/12: "dau phai mau cua kenh") */
-.logo-o{position:fixed;z-index:51;top:0;left:clamp(14px,3vw,28px);height:64px;display:flex;align-items:center}
+/* logo E3 (o xanh, chu trang, cham do) + chu "In-Phong" xanh #1E6BFF (anh 07/12) nam NGOAI .dau: .dau co mix-blend difference se doi mau logo (anh 07/12: "dau phai mau cua kenh") */
+.logo-o{position:fixed;z-index:51;top:0;left:clamp(14px,3vw,28px);height:64px;color:#1E6BFF}
+.logo.cho{visibility:hidden}  /* giu cho trong .dau cho nav khong lech */
 .logo-o svg{display:block;width:36px;height:36px;border-radius:8px}
 .dau nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,24px);font-size:14px}
 .dau nav a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -137,9 +138,9 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 </style>
 </head>
 <body>
-<a class="logo-o" href="/" tabindex="-1" aria-hidden="true"><svg viewBox="161 160 760 760" aria-hidden="true"><rect width="1080" height="1080" fill="#1e6bff"/><g fill="#ffffff"><path transform="matrix(0.6 0 0 -0.6 269.000 750)" d="M35 12V688Q35 693 38.5 696.5Q42 700 47 700H189Q194 700 197.5 696.5Q201 693 201 688V12Q201 7 197.5 3.5Q194 0 189 0H47Q42 0 38.5 3.5Q35 7 35 12Z"/><path transform="matrix(0.6 0 0 -0.6 400.000 750)" d="M458 481Q458 418 434.5 370.5Q411 323 368.0 297.0Q325 271 269 271H204Q199 271 199 266V12Q199 7 195.5 3.5Q192 0 187 0H45Q40 0 36.5 3.5Q33 7 33 12V688Q33 693 36.5 696.5Q40 700 45 700H261Q319 700 363.5 672.5Q408 645 433.0 595.0Q458 545 458 481ZM292 477Q292 516 275.5 537.0Q259 558 232 558H204Q199 558 199 553V404Q199 399 204 399H232Q259 399 275.5 419.5Q292 440 292 477Z"/></g><rect x="696" y="654" width="96" height="96" fill="#e5252a"/></svg></a>
+<a class="logo logo-o" href="/" aria-label="In-Phong – về đầu trang"><svg viewBox="161 160 760 760" aria-hidden="true"><rect width="1080" height="1080" fill="#1e6bff"/><g fill="#ffffff"><path transform="matrix(0.6 0 0 -0.6 269.000 750)" d="M35 12V688Q35 693 38.5 696.5Q42 700 47 700H189Q194 700 197.5 696.5Q201 693 201 688V12Q201 7 197.5 3.5Q194 0 189 0H47Q42 0 38.5 3.5Q35 7 35 12Z"/><path transform="matrix(0.6 0 0 -0.6 400.000 750)" d="M458 481Q458 418 434.5 370.5Q411 323 368.0 297.0Q325 271 269 271H204Q199 271 199 266V12Q199 7 195.5 3.5Q192 0 187 0H45Q40 0 36.5 3.5Q33 7 33 12V688Q33 693 36.5 696.5Q40 700 45 700H261Q319 700 363.5 672.5Q408 645 433.0 595.0Q458 545 458 481ZM292 477Q292 516 275.5 537.0Q259 558 232 558H204Q199 558 199 553V404Q199 399 204 399H232Q259 399 275.5 419.5Q292 440 292 477Z"/></g><rect x="696" y="654" width="96" height="96" fill="#e5252a"/></svg>In-Phong</a>
 <header class="dau">
-<a class="logo" href="/" aria-label="In-Phong – về đầu trang"><span class="cho-logo" aria-hidden="true"></span>In-Phong</a>
+<span class="logo cho" aria-hidden="true"><span class="cho-logo"></span>In-Phong</span>
 <nav><a href="#clip">Clip</a><a class="an-nho" href="#cach-lam">Cách làm</a><a class="an-nho" href="#lien-he">Liên hệ</a><button class="doi-nen" id="doi-nen" type="button" aria-label="Đổi nền sáng hoặc tối">◐</button></nav>
 </header>
 
