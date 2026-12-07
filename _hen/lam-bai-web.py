@@ -581,6 +581,14 @@ def main():
     cac.sort(key=lambda c: (c["_luc"], c["_file"]), reverse=True)
     for b in cac:
         b["_anh"] = f"/anh/bai/{b['duong_dan']}.webp"
+    chu = {}   # 2 bai khong duoc dung chung 1 file anh (vd duong dan "a-b" + anh trong bai "c" = anh bia cua bai "a-b-c")
+    for b in cac:
+        for w in anh_cua(b):
+            if w in chu and chu[w] is not b: loi_tong.append(f"{b['_file']}: anh {w} trung voi anh cua {chu[w]['_file']} – doi ten anh trong bai")
+            chu[w] = b
+    if loi_tong:
+        for x in sorted(set(loi_tong)): print("LOI " + x)
+        raise SystemExit(f"DUNG – {len(set(loi_tong))} loi, KHONG ghi gi. Sua file bai roi chay lai.")
     if not A.may_chu:
         for b in cac:  # kiem anh trong bai (thieu file, chen giua chu) TRUOC khi ghi bat cu gi
             t = b["_than"]; anh_trong_bai(b, False); b["_than"] = t
@@ -594,10 +602,13 @@ def main():
     os.makedirs(os.path.join(KHO, "anh", "bai"), exist_ok=True)
     if A.may_chu:  # GitHub: --ra = THU MUC PHAT (ban sao kho, khong .git, khong _hen) – anh da lam san trong anh/bai/
         for b in cac: anh_may_chu(b)
-        for b in cho:  # bai chua toi gio: xoa khoi ban phat trang + anh bia + anh trong bai (de tren web CHUA co gi)
-            for f in [os.path.join(KHO, b["_duong"].strip("/"))] + glob.glob(os.path.join(KHO, "anh", "bai", b["duong_dan"] + ".webp")) + glob.glob(os.path.join(KHO, "anh", "bai", b["duong_dan"] + "-*.webp")):
-                if os.path.isdir(f): shutil.rmtree(f)
-                elif os.path.isfile(f): os.remove(f)
+        dang_dung = {w for b in cac for w in anh_cua(b)}   # anh bai DA toi gio dang dung -> khong bao gio xoa
+        for b in cho:  # bai chua toi gio: xoa khoi ban phat DUNG trang + anh cua chinh bai do (khong glob – ✅ 08/12)
+            d = os.path.join(KHO, b["_duong"].strip("/"))
+            if os.path.isdir(d) and not any(c["_duong"] == b["_duong"] for c in cac): shutil.rmtree(d)
+            for w in anh_cua(b):
+                f = os.path.join(KHO, w.lstrip("/"))
+                if w not in dang_dung and os.path.isfile(f): os.remove(f)
         if os.path.isdir(os.path.join(KHO, "_hen")): raise SystemExit("LOI – thu muc phat con _hen/ (ban nhap khong duoc phat)")
     for b in ([] if A.may_chu else tat_ca):  # anh bia + anh trong bai lam cho CA bai cho gio (de may chu khong can ve)
         dich = os.path.join(KHO, b["_anh"].lstrip("/"))
@@ -668,6 +679,14 @@ def chep_hen(tep):
         if os.path.basename(p) not in co: os.remove(p)
     nd = open(os.path.abspath(__file__), encoding="utf-8").read().replace("\r\n", "\n")
     with open(os.path.join(KHO, "_hen", "lam-bai-web.py"), "w", encoding="utf-8", newline="\n") as f: f.write(nd)
+
+def anh_cua(b):
+    """moi file anh (duong dan web) cua 1 bai: anh bia + anh trong bai tinh tu dong ![..](ten) – cung cach dat ten voi anh_trong_bai"""
+    o = [f"/anh/bai/{b['duong_dan']}.webp"]
+    for ten in re.findall(r"!\[.*?\]\((\S+?)\)", b["_than"]):
+        if ten.startswith("http"): continue
+        o.append(ten if ten.startswith("/") else f"/anh/bai/{b['duong_dan']}-{re.sub(r'[^a-z0-9-]', '-', os.path.splitext(ten)[0].lower())}.webp")
+    return o
 
 def anh_may_chu(b):
     """may chu GitHub: doi duong dan anh trong bai sang /anh/bai/... (anh da co san), lay co anh tu file webp"""
