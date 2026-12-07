@@ -70,25 +70,16 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .chu-man b{display:block;font-size:clamp(24px,4vw,46px);line-height:1.15;font-weight:800;letter-spacing:-.02em}
 .chu-man span{display:block;color:var(--mm-chu2);margin-top:10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 .chu-man span::after{content:"";display:block;width:1px;height:36px;background:var(--mm-chu2);margin:12px auto 0;animation:nhip 1.8s infinite}
-/* ===== 3 PHUONG AN BO CUC man mo (07/12, cho anh chon; ?bo=a|b|c) ===== */
+/* ===== BO CUC man mo A (anh chon 07/12): chu can trai, logo IP. ben phai ===== */
 .chu-man b{text-wrap:balance}
 .nhan-mm{display:none;font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mm-nhan);font-weight:700;margin-bottom:14px}
 .mo-man[data-bo] .nhan-mm{display:block}
 /* A: can trai kieu bia tap chi – chu trai, logo phai */
 .mo-man[data-bo=a] .chu-man{left:clamp(20px,6vw,96px);top:50%;bottom:auto;transform:translateY(-50%);text-align:left;width:min(44vw,640px)}
-.mo-man[data-bo=a] .chu-man b{font-size:clamp(34px,4.4vw,64px);line-height:1.05;letter-spacing:-.03em}
+.mo-man[data-bo=a] .chu-man b{font-size:clamp(40px,5.8vw,88px);line-height:1.05;letter-spacing:-.03em}
 .mo-man[data-bo=a] .chu-man span::after{margin:12px 0 0}
-/* B: khoi logo + chu sat duoi, cung be ngang (gan nhau) */
-.mo-man[data-bo=b] .chu-man{top:calc(50% + min(19vw,34vh));bottom:auto;width:min(86vw,640px)}
-.mo-man[data-bo=b] .chu-man b{font-size:clamp(24px,3vw,38px)}
-/* C: chu la nhan vat chinh – khau hieu rat to goc tren trai, logo nho goc duoi phai */
-.mo-man[data-bo=c] .chu-man{left:clamp(20px,6vw,96px);top:15vh;bottom:auto;transform:none;text-align:left;width:min(80vw,1100px)}
-.mo-man[data-bo=c] .chu-man b{font-size:clamp(40px,7.4vw,112px);line-height:.98;letter-spacing:-.04em}
-.mo-man[data-bo=c] .chu-man span::after{margin:12px 0 0}
 @media (max-width:699px){
  .mo-man[data-bo=a] .chu-man{top:auto;bottom:11vh;transform:none;width:auto;right:clamp(20px,6vw,96px)}
- .mo-man[data-bo=b] .chu-man{top:58vh}
- .mo-man[data-bo=c] .chu-man{top:13vh;width:auto;right:20px}
 }
 @keyframes nhip{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1)}}
 .loi-cuoi{position:absolute;inset:auto 0 0;padding:18vh 4vw 12vh;background:linear-gradient(transparent,color-mix(in srgb,var(--mm-nen) 92%,transparent) 55%);text-align:center;font-size:clamp(30px,5.6vw,76px);font-weight:800;line-height:1.04;letter-spacing:-.03em;opacity:clamp(0,calc((var(--p,0) - .7)*4),1);transform:translateY(calc((1 - var(--p,0))*60px))}
@@ -181,7 +172,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 <g id="cham-do"><g class="dat-ip"><rect x="696" y="654" width="96" height="96" fill="#E5252A"/></g></g>
 </svg>
 </div>
-<div class="chu-man"><i class="nhan-mm">[ Kênh video ngắn cá nhân ]</i><b>Chuyện đang bàn tán, kể lại cho dễ hiểu.</b><span>Cuộn xuống</span></div>
+<div class="chu-man"><i class="nhan-mm">[ Kênh video ngắn cá nhân ]</i><b>Chuyện khó,<br>kể dễ hiểu.</b><span>Cuộn xuống</span></div>
 <div class="loi-cuoi">Mỗi ngày vài chuyện,<br><span>kể bằng hình.</span></div>
 <a class="bo-qua" href="#trang" tabindex="-1">Bỏ qua ↓</a>
 </div>
@@ -190,7 +181,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 <main class="khung" id="trang">
 <section class="bento" aria-label="Giới thiệu In-Phong">
 <div class="o o-chinh"><span class="cham" aria-hidden="true"></span>
-<div><span class="nho">Kênh video ngắn cá nhân</span><h1>Chuyện đang bàn tán, kể lại cho dễ hiểu.</h1></div>
+<div><span class="nho">Kênh video ngắn cá nhân</span><h1>Chuyện khó,<br>kể dễ hiểu.</h1></div>
 <p>In-Phong là kênh video ngắn cá nhân. Mỗi ngày Phong chọn vài chuyện đáng chú ý trong nước và thế giới, kể lại bằng hình ảnh và lời nói ngắn gọn, ghi rõ nguồn để người xem tự đọc thêm.</p>
 </div>
 <!-- CLIP-O:BAT_DAU (lam-clip-web.py tu sinh, khong sua tay) -->
@@ -233,8 +224,8 @@ var datDau=function(){dau.classList.toggle('dac',mo.style.display==='none'||mo.g
 if(giam||!anh.length){mo.style.display='none'}else{
  var hep=innerWidth<700,soCot=hep?4:7,soHang=hep?5:3,tuong=d.getElementById('tuong');tuong.style.setProperty('--cot',soCot);
  for(var k=0;k<soCot;k++){var cot=d.createElement('div');cot.className='cot';for(var j=0;j<soHang;j++){var im=new Image();im.src=anh[(k*soHang+j)%anh.length];im.alt='';im.decoding='async';cot.appendChild(im)}tuong.appendChild(cot)}
- var bo=(location.search.match(/[?&]bo=([abc])/)||[])[1]||'';if(bo)mo.dataset.bo=bo;
- var DAT={'':[[800,400,.78],[800,380,.6]],a:[[1120,430,.92],[800,330,.62]],b:[[800,360,.82],[800,330,.6]],c:[[1200,600,.62],[800,560,.5]]};
+ var bo='a';mo.dataset.bo=bo;  /* anh chon bo cuc A 07/12: chu trai, logo phai */
+ var DAT={a:[[1120,430,.92],[800,330,.62]]};
  var chuIP=d.getElementById('chu-ip'),cham=d.getElementById('cham-do'),dat=function(){var v=DAT[bo][innerWidth<700?1:0];[].forEach.call(mo.querySelectorAll('.dat-ip'),function(g){g.setAttribute('transform','translate('+v[0]+' '+v[1]+') scale('+v[2]+') translate(-541 -540)')});return v},TAM=dat(),matNa=mo.querySelector('.mat-na'),cho=false;
  var ve=function(){cho=false;var r=mo.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
   mo.style.setProperty('--p',p.toFixed(3));chuIP.setAttribute('transform','translate('+TAM[0]+' '+TAM[1]+') scale('+(1+p*1.6)+') translate('+(-TAM[0])+' '+(-TAM[1])+')');
