@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /_hen/
 Sitemap: https://inphong.com/sitemap.xml
