@@ -1,0 +1,57 @@
+# PHAT TRANG inphong.com + HEN GIO BAI VIET (anh Phong chot 08/12/2026 qua 📘: chua toi gio thi tren web chua co bai).
+# GitHub Pages lay trang tu workflow nay (Settings > Pages > Source = GitHub Actions), KHONG phat thang nhanh main nua.
+# Moi lan: chep kho sang _site/ (BO .git, .github, _hen), chay _hen/lam-bai-web.py --may-chu: bai toi gio thi sinh trang,
+#   bai chua toi gio thi xoa trang + anh khoi _site/ -> inphong.com/_hen/... = 404, bai nhap khong lo.
+# Chay khi: (1) co ai day vao main (Windows cap-nhat-web 07:05/18:15, lam-bai-web, Mac) -> luon phat;
+#   (2) lich 15 phut (phut 02,17,32,47 gio UTC) -> chi phat khi sitemap moi khac sitemap dang tren web (co bai vua toi gio).
+# Workflow KHONG ghi gi vao kho -> khong tranh day voi Windows. Tat: Actions > "Phat trang inphong.com" > ... > Disable workflow.
+name: Phat trang inphong.com
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "2-59/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: phat-trang
+  cancel-in-progress: false
+jobs:
+  phat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.phat.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cai Pillow
+        run: python -m pip install -q pillow
+      - name: Dung trang vao _site (bo ban nhap)
+        run: |
+          mkdir _site
+          rsync -a --exclude .git --exclude .github --exclude _hen --exclude _site ./ _site/
+          if [ -f _hen/lam-bai-web.py ]; then python -B _hen/lam-bai-web.py --may-chu --ra _site --nguon _hen/bai; fi
+          test ! -e _site/_hen
+      - name: Co gi moi can phat khong
+        id: kiem
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "phat=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if curl -fsS "https://inphong.com/sitemap.xml?t=$(date +%s)" -o /tmp/dang-tren-web.xml && cmp -s /tmp/dang-tren-web.xml _site/sitemap.xml; then
+            echo "KHONG DOI – chua co bai nao moi toi gio"; echo "phat=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "Co bai moi toi gio – phat lai"; echo "phat=1" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.kiem.outputs.phat == '1'
+        with:
+          path: _site
+      - id: phat
+        if: steps.kiem.outputs.phat == '1'
+        uses: actions/deploy-pages@v4

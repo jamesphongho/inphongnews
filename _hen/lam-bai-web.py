@@ -550,7 +550,7 @@ def khoi_trang_chu(cac):
 
 # ---------- chay ----------
 def main():
-    if not os.path.isdir(os.path.join(KHO, ".git")): raise SystemExit(f"LOI – khong thay kho web '{KHO}'")
+    if not A.may_chu and not os.path.isdir(os.path.join(KHO, ".git")): raise SystemExit(f"LOI – khong thay kho web '{KHO}'")
     tep = sorted(glob.glob(os.path.join(A.nguon, "*.md")))
     cac, loi_tong = [], []
     for p in tep:
@@ -586,13 +586,18 @@ def main():
     tat_ca, cac = cac, [b for b in cac if b["_luc"] <= bay]   # HEN GIO: chi bai toi gio moi len web
     cho = [b for b in tat_ca if b not in cac]
     for b in cho:
-        if os.path.isfile(os.path.join(KHO, b["_duong"].strip("/"), "index.html")):
+        if not A.may_chu and os.path.isfile(os.path.join(KHO, b["_duong"].strip("/"), "index.html")):
             print(f"CANH BAO {b['_file']}: chua toi gio ({b['_luc']:%d/%m %H:%M}) nhung trang da co tren web – script KHONG xoa, bao 🌐 Web")
     if A.kho:
         print(f"CHAY KHO – {len(tat_ca)} bai hop le ({len(cac)} da toi gio, {len(cho)} cho gio), khong ghi."); return
     os.makedirs(os.path.join(KHO, "anh", "bai"), exist_ok=True)
-    if A.may_chu:  # GitHub: anh da duoc may Windows/Mac lam san trong anh/bai/
+    if A.may_chu:  # GitHub: --ra = THU MUC PHAT (ban sao kho, khong .git, khong _hen) – anh da lam san trong anh/bai/
         for b in cac: anh_may_chu(b)
+        for b in cho:  # bai chua toi gio: xoa khoi ban phat trang + anh bia + anh trong bai (de tren web CHUA co gi)
+            for f in [os.path.join(KHO, b["_duong"].strip("/"))] + glob.glob(os.path.join(KHO, "anh", "bai", b["duong_dan"] + ".webp")) + glob.glob(os.path.join(KHO, "anh", "bai", b["duong_dan"] + "-*.webp")):
+                if os.path.isdir(f): shutil.rmtree(f)
+                elif os.path.isfile(f): os.remove(f)
+        if os.path.isdir(os.path.join(KHO, "_hen")): raise SystemExit("LOI – thu muc phat con _hen/ (ban nhap khong duoc phat)")
     for b in ([] if A.may_chu else tat_ca):  # anh bia + anh trong bai lam cho CA bai cho gio (de may chu khong can ve)
         dich = os.path.join(KHO, b["_anh"].lstrip("/"))
         tay = [x for x in glob.glob(os.path.join(A.nguon, "anh", b["duong_dan"] + ".*")) if x.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))]
