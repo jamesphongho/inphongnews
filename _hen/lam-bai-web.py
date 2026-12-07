@@ -344,6 +344,7 @@ h3{font-size:19px;line-height:1.3;margin:28px 0 8px}
 .dong-tg{font-size:14.5px;color:var(--chu2);margin:0 0 20px}.dong-tg a{color:var(--chu2)}
 .sapo{font-size:19.5px;line-height:1.65;font-weight:600;margin:0 0 22px}
 .sapo,.noi p,.noi li,.noi td,.ti-tin p,code{overflow-wrap:anywhere}
+td code{overflow-wrap:normal;white-space:nowrap}
 .anh-trong{margin:0 0 18px}.anh-trong img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--ke);display:block;margin:0 auto}
 .anh-trong figcaption{font-size:13.5px;color:var(--chu2);margin-top:6px;text-align:center}
 .bia{margin:0 0 24px}.bia img{width:100%;height:auto;border-radius:16px;display:block;background:var(--ke)}
