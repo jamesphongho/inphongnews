@@ -43,9 +43,9 @@ if not os.path.isdir(os.path.join(KHO, ".git")):
 nhanh = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
 if nhanh != "main":
     ket(f"LOI – kho dang o nhanh '{nhanh}', khong phai main – KHONG day", 2)
-# Kho co file do (ngoai nhip.txt) -> BO QUA luot nay, khong pull (✅ 08/12: autostash trung file vua doi tren GitHub
+# Kho co file DA THEO DOI bi sua (ngoai nhip.txt; file rac chua theo doi nhu __pycache__ khong tinh – ✅ 08/12) -> BO QUA luot nay, khong pull (✅ 08/12: autostash trung file vua doi tren GitHub
 # -> kho ket xung dot UU, cac luot sau deu loi). Luot sau (5 tieng nua) hoac push khac se phat lai trang.
-do = [d for d in git("status", "--porcelain").stdout.splitlines() if d.strip() and not d[3:].strip().strip('"').endswith("_hen/nhip.txt")]
+do = [d for d in git("status", "--porcelain", "--untracked-files=no").stdout.splitlines() if d.strip() and not d[3:].strip().strip('"').endswith("_hen/nhip.txt")]
 if do:
     ket(f"BO QUA – kho web co {len(do)} file do (vd {do[0][3:].strip()}), khong pull/day de khoi ket kho", 3)
 if A.kho:
