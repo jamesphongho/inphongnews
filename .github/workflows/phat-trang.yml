@@ -3,14 +3,16 @@
 # Moi lan: chep kho sang _site/ (BO .git, .github, _hen), chay _hen/lam-bai-web.py --may-chu: bai toi gio thi sinh trang,
 #   bai chua toi gio thi xoa trang + anh khoi _site/ -> inphong.com/_hen/... = 404, bai nhap khong lo.
 # Chay khi: (1) co ai day vao main (Windows cap-nhat-web 07:05/18:15, lam-bai-web, Mac) -> luon phat;
-#   (2) lich 15 phut (phut 02,17,32,47 gio UTC) -> chi phat khi sitemap moi khac sitemap dang tren web (co bai vua toi gio).
+#   (2) lich 15 phut (*/15, phut 00,15,30,45) -> chi phat khi sitemap moi khac sitemap dang tren web (co bai vua toi gio).
+#   08/12: 7,5 gio dau lich "2-59/15" khong chay luot nao (dem do GitHub co su co Actions) -> anh chot doi "*/15" + luoi an toan:
+#   Windows chay _hen/nhip-web.py 07:01/12:01/19:01 (day 1 commit nho _hen/nhip.txt -> su kien push -> phat lai).
 # Workflow KHONG ghi gi vao kho -> khong tranh day voi Windows. Tat: Actions > "Phat trang inphong.com" > ... > Disable workflow.
 name: Phat trang inphong.com
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "2-59/15 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 permissions:
   contents: read
