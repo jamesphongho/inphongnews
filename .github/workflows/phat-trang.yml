@@ -54,6 +54,15 @@ jobs:
         if: steps.kiem.outputs.phat == '1'
         with:
           path: _site
+      # 08/12 09:32 luot 47971660882 hong: upload xong nhung deploy bao "No artifacts named github-pages" (GitHub cham dong bo)
+      # -> doi 30 giay roi phat lai 1 lan; van hong thi luot do do (luot lich 15 phut sau se phat lai).
       - id: phat
         if: steps.kiem.outputs.phat == '1'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Doi 30 giay truoc khi phat lai
+        if: steps.kiem.outputs.phat == '1' && steps.phat.outcome == 'failure'
+        run: sleep 30
+      - id: phat2
+        if: steps.kiem.outputs.phat == '1' && steps.phat.outcome == 'failure'
         uses: actions/deploy-pages@v4
