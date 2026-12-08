@@ -13,8 +13,6 @@ youtube: peOaJj1pnU0
 youtube_ngay: 2026-12-07T12:09:50+07:00
 youtube_tieu_de: Thử AI chưa ra mắt, lộ điểm yếu trong mật mã Internet: nên công khai hay giữ kín?
 youtube_mo_ta: Nhà nghiên cứu của Anthropic và OpenAI tìm ra điểm yếu trong một số mật mã bảo vệ Internet khi thử AI chưa phát hành. Theo 2 hãng, chưa phải mối đe dọa tức thì.
-anh_clip: /anh/clip/fb-1819893692573703.webp
-facebook: https://www.facebook.com/reel/1819893692573703
 tiktok: https://www.tiktok.com/@phongmuagiare/video/7716412599801236757
 ---
 ## Mật mã đang bảo vệ bạn ở đâu?

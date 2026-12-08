@@ -9,12 +9,6 @@ sapo: Để tra cứu tạm hoãn xuất cảnh, vào gdt.gov.vn, mở cả hai 
 ngay_dang: 2026-12-14
 dang_luc: 2026-12-14T19:00+07:00
 anh_alt: Ảnh bìa bài cách tra cứu tạm hoãn xuất cảnh
-youtube: wN91q7a-mO8
-youtube_ngay: 2026-12-07T18:14:59+07:00
-youtube_tieu_de: Không nợ thuế, sao vẫn bị báo sẽ hoãn xuất cảnh? Cách tự tra
-youtube_mo_ta: Vì sao có người không nợ thuế vẫn nhận thông báo sẽ tạm hoãn xuất cảnh và cách tự tra trên trang Cục Thuế.
-facebook: https://www.facebook.com/reel/2303984693842079
-tiktok: https://www.tiktok.com/@phongmuagiare/video/7716521160304839957
 ---
 ## Các bước tra cứu tạm hoãn xuất cảnh
 

@@ -9,13 +9,6 @@ sapo: Từ 15/12/2026, khu sạc xe điện ở chung cư đặt trong nhà ph�
 ngay_dang: 2026-12-12
 dang_luc: 2026-12-12T12:00+07:00
 anh_alt: Ảnh bìa bài quy định sạc xe điện ở chung cư
-youtube: ert1ERqGlDk
-youtube_ngay: 2026-12-07T20:30:16+07:00
-youtube_tieu_de: Chung cư có phải góp tiền làm khu sạc xe điện? Quy định từ 15/12
-youtube_mo_ta: Quy chuẩn mới về khu sạc xe điện trong chung cư từ 15/12/2026, chung cư cũ phải rà soát trong 6 tháng và câu hỏi ai trả tiền cải tạo.
-anh_clip: /anh/clip/fb-1503584795049055.webp
-facebook: https://www.facebook.com/reel/1503584795049055
-tiktok: https://www.tiktok.com/@phongmuagiare/video/7716528615764053269
 ---
 ## Quy định sạc xe điện ở chung cư nằm ở đâu?
 

@@ -9,12 +9,6 @@ sapo: Nhạc AI trên YouTube vẫn có thể kiếm tiền quảng cáo. Nhưng
 ngay_dang: 2026-12-12
 dang_luc: 2026-12-12T19:00+07:00
 anh_alt: Ảnh bìa bài nhạc AI trên YouTube có kiếm tiền được không
-youtube: Vrzky84Dw9s
-youtube_ngay: 2026-12-07T13:04:39+07:00
-youtube_tieu_de: YouTube không cấm nhạc AI, mà cắt một nguồn tiền: công bằng hay quá tay?
-youtube_mo_ta: YouTube đang triển khai việc loại bài nhạc hoàn toàn bằng AI khỏi tiền chia từ gói trả phí, nhưng không cấm nhạc AI.
-anh_clip: /anh/clip/fb-1138650305475444.webp
-facebook: https://www.facebook.com/reel/1138650305475444
 tiktok: https://www.tiktok.com/@phongmuagiare/video/7716424716239572245
 ---
 ## Nhạc AI trên YouTube có bị cấm không?

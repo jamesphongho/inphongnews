@@ -9,13 +9,6 @@ sapo: Thuế đất bỏ hoang mức 0,2% áp dụng từ 1/7/2027. Không phả
 ngay_dang: 2026-12-13
 dang_luc: 2026-12-13T19:00+07:00
 anh_alt: Ảnh bìa bài giải thích thuế đất bỏ hoang 0,2%
-youtube: bXPRnXHuzZ8
-youtube_ngay: 2026-12-07T22:00:06+07:00
-youtube_tieu_de: Đất bỏ hoang chịu thuế 0,2% từ 1/7/2027: đúng người hay dễ oan?
-youtube_mo_ta: Đất bỏ hoang theo luật là đất nào, mức thuế 0,2% từ 1/7/2027 và điểm còn tranh luận trong dự thảo nghị định.
-anh_clip: /anh/clip/fb-1921156325913105.webp
-facebook: https://www.facebook.com/reel/1921156325913105
-tiktok: https://www.tiktok.com/@phongmuagiare/video/7716535362100743425
 ---
 ## Đất nào bị coi là bỏ hoang?
 

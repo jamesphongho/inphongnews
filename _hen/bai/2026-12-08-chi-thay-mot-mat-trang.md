@@ -9,12 +9,6 @@ sapo: Vì sao chỉ thấy một mặt của Mặt Trăng? Vì Mặt Trăng có 
 ti_tin: Ông ơi, sao đêm trăng nào con cũng chỉ thấy có một mặt của Mặt Trăng vậy ông?
 ngay_dang: 2026-12-08
 anh_alt: Ảnh bìa bài vì sao chỉ thấy một mặt của Mặt Trăng, có gia đình Tí Tin
-youtube: qpS-ZpiVCnk
-youtube_ngay: 2026-12-07T11:04:36+07:00
-youtube_tieu_de: Vì sao mình chỉ thấy một mặt của Mặt Trăng?
-youtube_mo_ta: Clip Tí Tin hỏi vì sao: Mặt Trăng có tự quay, nhưng mỗi vòng tự quay khớp một vòng đi quanh Trái Đất nên luôn quay một mặt về phía mình.
-anh_clip: /anh/clip/fb-1698918558453988.webp
-facebook: https://www.facebook.com/reel/1698918558453988
 tiktok: https://www.tiktok.com/@phongmuagiare/video/7716410675530091797
 ---
 ## Mặt Trăng có tự quay không?

@@ -12,8 +12,6 @@ youtube: tx_oEKKZDzA
 youtube_ngay: 2026-12-07T13:01:30+07:00
 youtube_tieu_de: Cụ bà 82 tuổi bị tạm hoãn xuất cảnh vì hơn 200 nghìn tiền môn bài từ 20 năm trước: vì sao?
 youtube_mo_ta: Vì sao khoản lệ phí môn bài nhỏ từ khoảng 20 năm trước dẫn tới tạm hoãn xuất cảnh, nợ được xóa thế nào và cách tự kiểm tra mã số thuế.
-anh_clip: /anh/clip/fb-1472111537869672.webp
-facebook: https://www.facebook.com/reel/1472111537869672
 tiktok: https://www.tiktok.com/@phongmuagiare/video/7716437507331689749
 ---
 ## Chuyện trong clip
