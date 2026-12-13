@@ -11,6 +11,13 @@
 import argparse, datetime as dt, os, platform, subprocess, sys
 
 VN = dt.timezone(dt.timedelta(hours=7))
+def khoa_vpn(cho=10):  # 14/12/2026 anh dặn: MỌI lượt tải lên trên Windows phải kiểm VPN, bật thì tắt rồi mới tải (GOI WIN/KHOA VPN/kiem_vpn.py)
+    import os as _o, subprocess as _s, sys as _y
+    if _o.name != "nt": return True  # Mac không chạy lịch tải lên
+    k = r"G:\My Drive\00 HE THONG TU DONG\GOI WIN\KHOA VPN\kiem_vpn.py"
+    if not _o.path.exists(k): print("KHOA VPN: thieu " + k + " -> KHONG tai len"); return False
+    return _s.run([_y.executable, "-X", "utf8", k, "--cho", str(cho)]).returncode == 0
+
 ap = argparse.ArgumentParser()
 ap.add_argument("--kho", action="store_true")
 ap.add_argument("--kho-web", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -69,6 +76,7 @@ for lan in (1, 2):   # loi thi thu lai 1 lan
             ket(f"LOI commit: {loi_cuoi(r)}", 2)
         da_commit = r.returncode == 0
         if not da_commit: ket("LOI – khong tao duoc commit nhip (nhip.txt khong doi?) – KHONG day", 2)
+    if not khoa_vpn(): ket("DUNG – VPN con bat, KHONG day nhip web (luot sau lam lai)", 2)
     r = git("push", "-q", "origin", "main")
     if r.returncode == 0:
         ket(f"DA DAY – {git('rev-parse', '--short', 'HEAD').stdout.strip()} ({bay:%d/%m %H:%M}, lan {lan})")
