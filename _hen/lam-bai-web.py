@@ -335,7 +335,7 @@ a{color:var(--xanh)}
 .dau .khung{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1100px;padding:12px 22px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--xanh);font-weight:800;font-size:20px}
 .logo svg{width:40px;height:40px;border-radius:9px;background:var(--xanh);padding:6px}
-.logo span{white-space:nowrap}.nav-nho{display:none}
+.logo span{white-space:nowrap}.logo .chu-logo{display:block;height:28px;width:auto}.nav-nho{display:none}
 .dau nav{display:flex;gap:18px;font-size:15px;font-weight:600}.dau nav a{color:var(--chu);text-decoration:none}.dau nav a:hover{color:var(--xanh)}
 .vet{font-size:14px;color:var(--chu2);margin:26px 0 0}.vet a{color:var(--chu2)}.vet a:hover{color:var(--xanh)}
 h1{font-size:clamp(30px,5vw,44px);line-height:1.25;letter-spacing:-.025em;font-weight:800;margin:12px 0 14px}
@@ -413,7 +413,7 @@ def dau_trang(tieu, mo_ta, url, anh, loai_og="article", them="", cho_index=True)
 <script>(function(){{var h=document.documentElement,l=null;try{{l=localStorage.getItem('nen')}}catch(e){{}}if(l==='toi'||(!l&&matchMedia('(prefers-color-scheme:dark)').matches))h.dataset.toi=''}})()</script>
 {them}</head>
 <body>
-<header class="dau"><div class="khung"><a class="logo" href="/" aria-label="In-Phong – trang chủ">{LOGO_SVG.replace('width="72" height="64"', 'aria-hidden="true"')}<span>In-Phong</span></a>
+<header class="dau"><div class="khung"><a class="logo" href="/" aria-label="In-Phong – trang chủ">{LOGO_SVG.replace('width="72" height="64"', 'aria-hidden="true"')}<img class="chu-logo" src="/anh/logo-chu.svg" alt="" width="140" height="28"></a>
 <nav aria-label="Chuyên mục">{NAV}</nav></div></header>
 """
 
