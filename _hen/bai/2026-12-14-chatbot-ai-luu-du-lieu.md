@@ -24,7 +24,7 @@ Mỗi hãng một kiểu. Bảng dưới tóm theo trang trợ giúp chính th�
 
 | | ChatGPT (OpenAI) | Gemini (Google) | Claude (Anthropic) |
 |---|---|---|---|
-| Mặc định dùng để cải thiện mô hình? | Có, với tài khoản Free, Plus, Pro | Có người duyệt đọc một phần cuộc trò chuyện | Theo lựa chọn trong cài đặt quyền riêng tư |
+| Mặc định dùng để cải thiện mô hình? | Có, với tài khoản Free, Plus, Pro | Có, khi Gemini History đang bật; người duyệt có thể đọc một phần | Theo lựa chọn trong cài đặt quyền riêng tư |
 | Tắt ở đâu | Cài đặt → Kiểm soát dữ liệu | Cài đặt → Gemini History | Cài đặt → Quyền riêng tư |
 | Xóa đoạn chat | Xóa hẳn khỏi hệ thống trong vòng 30 ngày, trừ ngoại lệ | Tự xóa sau 18 tháng (mặc định), chọn được 3 hoặc 36 tháng | Hai trang In-Phong đọc không nêu |
 | Chế độ "không lưu" | Trò chuyện tạm thời, giữ tối đa 30 ngày vì an toàn | Tắt History vẫn giữ khoảng 2 tháng | Chế độ ẩn danh, không dùng để cải thiện Claude |
@@ -55,11 +55,11 @@ Tắt mục này vẫn giữ lịch sử chat của bạn. Đăng nhập rồi t
 2. Chọn **Quyền riêng tư** (Privacy).
 3. Tắt mục **Help improve our AI models**.
 
-Anthropic lưu ý: tắt rồi thì các cuộc trò chuyện mới không được dùng để huấn luyện, nhưng dữ liệu đã nằm trong đợt huấn luyện trước đó thì vẫn còn.
+Anthropic lưu ý: tắt rồi thì các cuộc trò chuyện mới không được dùng để huấn luyện, nhưng dữ liệu đã nằm trong đợt huấn luyện trước đó thì vẫn còn. Có một ngoại lệ: đoạn chat bị hệ thống an toàn gắn cờ vẫn có thể được dùng để cải thiện việc phát hiện nội dung độc hại và thực thi chính sách, kể cả khi bạn đã tắt.
 
 ## Tắt rồi có an toàn tuyệt đối không?
 
-Không. Tắt chỉ có nghĩa là hãng không dùng để dạy mô hình, chứ không phải xóa ngay. Như bảng trên, ChatGPT và Gemini vẫn giữ dữ liệu thêm một thời gian, ví dụ vì an toàn hoặc lý do pháp lý.
+Không. Tắt chỉ có nghĩa là hãng không dùng để dạy mô hình, chứ không phải xóa ngay. Như bảng trên, ChatGPT và Gemini vẫn giữ dữ liệu thêm một thời gian, ví dụ vì an toàn hoặc lý do pháp lý; Claude vẫn có thể dùng đoạn chat bị gắn cờ an toàn.
 
 Vì vậy, cách an toàn nhất vẫn là không đưa thông tin nhạy cảm vào ngay từ đầu. Coi ô chat như một tấm bưu thiếp: viết gì thì ai cầm cũng có thể đọc.
 
@@ -75,7 +75,7 @@ Vì vậy, cách an toàn nhất vẫn là không đưa thông tin nhạy cảm 
 
 - [OpenAI Help Center – Data Controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq): mục Improve the model for everyone, đường bấm để tắt, Trò chuyện tạm thời giữ tối đa 30 ngày.
 - [OpenAI Help Center – How to delete and archive chats in ChatGPT](https://help.openai.com/en/articles/8809935-how-to-delete-and-archive-chats-in-chatgpt): chat bị xóa được xóa hẳn trong vòng 30 ngày, các ngoại lệ.
-- [Google – Gemini Apps Privacy Hub](https://support.google.com/gemini/answer/13594961?hl=en): tắt History vẫn giữ khoảng 2 tháng, người duyệt, giữ tới 3 năm, tự xóa 18 tháng.
+- [Google – Gemini Apps Privacy Hub](https://support.google.com/gemini/answer/13594961?hl=en): Google dùng lịch sử để huấn luyện tùy cài đặt, tắt History vẫn giữ khoảng 2 tháng, người duyệt, giữ tới 3 năm, tự xóa 18 tháng.
 - [Google – Gemini Apps Help, quản lý lịch sử](https://support.google.com/gemini/answer/13278892?hl=en): các bước tắt và xóa Gemini History, lựa chọn tự động xóa.
-- [Anthropic Privacy Center – Is my data used for model training?](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training): khi nào dùng dữ liệu, chế độ ẩn danh.
-- [Anthropic Privacy Center – How do I change my model improvement privacy settings?](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings): đường bấm để tắt, phạm vi áp dụng.
+- [Anthropic Privacy Center – Is my data used for model training?](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training): khi nào dùng dữ liệu, ngoại lệ đoạn chat bị gắn cờ an toàn, chế độ ẩn danh.
+- [Anthropic Privacy Center – How do I change my model improvement privacy settings?](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings): đường bấm để tắt, phạm vi áp dụng, đoạn chat bị bộ lọc an toàn gắn cờ vẫn có thể được dùng.
