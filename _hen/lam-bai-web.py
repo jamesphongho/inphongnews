@@ -415,7 +415,7 @@ def dau_trang(tieu, mo_ta, url, anh, loai_og="article", them="", cho_index=True)
 <nav aria-label="Chuyên mục">{NAV}</nav></div></header>
 """
 
-CHAN = f"""<footer class="chan"><div class="khung">In-Phong là kênh nội dung cá nhân trên mạng xã hội, không phải cơ quan báo chí hay trang thông tin điện tử tổng hợp. · <a href="/tac-gia/phong/">Tác giả</a> · <a href="/mien-tru-trach-nhiem/">Miễn trừ trách nhiệm</a> · <a href="/chinh-sach-quyen-rieng-tu/">Quyền riêng tư</a> · <a href="/xoa-du-lieu/">Xóa dữ liệu</a> · © 2026 In-Phong</div></footer>
+CHAN = f"""<footer class="chan"><div class="khung">In-Phong là kênh nội dung do Hộ kinh doanh In-Phong thực hiện trên mạng xã hội, không phải cơ quan báo chí hay trang thông tin điện tử tổng hợp. · <a href="/tac-gia/phong/">Tác giả</a> · <a href="/mien-tru-trach-nhiem/">Miễn trừ trách nhiệm</a> · <a href="/chinh-sach-quyen-rieng-tu/">Quyền riêng tư</a> · <a href="/dieu-khoan-su-dung/">Điều khoản sử dụng</a> · <a href="/xoa-du-lieu/">Xóa dữ liệu</a> · © 2026 Hộ kinh doanh In-Phong<div class="dn" style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(128,128,128,.3);font-size:12.5px;line-height:1.6"><b>Thông tin doanh nghiệp · Business information</b><br>HỘ KINH DOANH IN-PHONG · IN-PHONG BUSINESS HOUSEHOLD<br>Giấy chứng nhận đăng ký hộ kinh doanh do Phòng Kinh tế, UBND xã Ngãi Tứ cấp ngày 16/12/2026.<br>Business registration certificate issued by the Economic Division, People's Committee of Ngai Tu Commune, on 16 December 2026.<br>Địa chỉ / Address: Ấp Đông Phú, xã Ngãi Tứ, tỉnh Vĩnh Long, Việt Nam (Dong Phu Hamlet, Ngai Tu Commune, Vinh Long Province, Vietnam)<br>Email: <a href="mailto:contact@inphong.com">contact@inphong.com</a></div></div></footer>
 """
 
 JS_CLIP = """<script>document.querySelectorAll('.clip-yt button').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.parentNode.dataset.id+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f)})})</script>
@@ -427,7 +427,7 @@ def ld(obj):
 def vet_ld(cac):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t, "item": u} for i, (t, u) in enumerate(cac)]}
 
-TO_CHUC = {"@type": "Organization", "@id": WEB + "/#org", "name": "In-Phong", "url": WEB + "/", "logo": {"@type": "ImageObject", "url": WEB + "/anh/logo-512.png", "width": 512, "height": 512}}
+TO_CHUC = {"@type": "Organization", "@id": WEB + "/#org", "name": "In-Phong", "legalName": "Hộ kinh doanh In-Phong", "alternateName": "In-Phong Business Household", "address": {"@type": "PostalAddress", "streetAddress": "Ấp Đông Phú", "addressLocality": "xã Ngãi Tứ", "addressRegion": "Vĩnh Long", "addressCountry": "VN"}, "url": WEB + "/", "logo": {"@type": "ImageObject", "url": WEB + "/anh/logo-512.png", "width": 512, "height": 512}}
 
 def the_bai(b):
     cm = CHUYEN_MUC[b["chuyen_muc"]]
@@ -525,7 +525,7 @@ def trang_tac_gia(cac):
             + f"""<main class="khung noi">
 <p class="vet"><a href="/">Trang chủ</a></p>
 <h1>{e(TAC_GIA["hien"])}</h1>
-<p class="sapo">Phong làm kênh video ngắn cá nhân In-Phong trên TikTok, Facebook (Góc Nhìn In-Phong) và YouTube, và viết các bài trên trang này.</p>
+<p class="sapo">Phong làm kênh video ngắn In-Phong (Hộ kinh doanh In-Phong) trên TikTok, Facebook (Góc Nhìn In-Phong) và YouTube, và viết các bài trên trang này.</p>
 <h2>Phong viết bài thế nào</h2>
 <ul>
 <li>Chọn câu hỏi người Việt hay tìm: vì sao, cách làm, thủ tục, công nghệ mới.</li>
