@@ -382,7 +382,10 @@ code{font-size:.9em;background:var(--o);border:1px solid var(--ke);border-radius
 @media (min-width:601px) and (max-width:900px){.dau nav{gap:12px;font-size:13.5px}}
 """
 
-NAV = "".join('<a class="nav-cm" href="/%s/">%s</a>' % (k, e(v["ten"])) for k, v in CHUYEN_MUC.items()) + '<a class="nav-nho" href="/#bai-viet">Chuyên mục</a>'
+# TRANG_MOI: kho co trang /bai-viet/ (mau 5, 24/12/2026) -> menu/chan trang them Bai viet, Video, Quan ly shop; chua co thi giu y nhu cu
+TRANG_MOI = os.path.isfile(os.path.join(KHO, "bai-viet", "index.html"))
+LINK_MOI = ' · <a href="/bai-viet/">Bài viết</a> · <a href="/video/">Video</a> · <a href="https://quanly.inphong.com">Quản lý shop</a>' if TRANG_MOI else ""
+NAV = "".join('<a class="nav-cm" href="/%s/">%s</a>' % (k, e(v["ten"])) for k, v in CHUYEN_MUC.items()) + ('<a class="nav-cm" href="/video/">Video</a><a class="nav-cm" href="https://quanly.inphong.com">Quản lý shop</a><a class="nav-nho" href="/bai-viet/">Bài viết</a>' if TRANG_MOI else '<a class="nav-nho" href="/#bai-viet">Chuyên mục</a>')
 
 def dau_trang(tieu, mo_ta, url, anh, loai_og="article", them="", cho_index=True):
     return f"""<!DOCTYPE html>
@@ -415,7 +418,7 @@ def dau_trang(tieu, mo_ta, url, anh, loai_og="article", them="", cho_index=True)
 <nav aria-label="Chuyên mục">{NAV}</nav></div></header>
 """
 
-CHAN = f"""<footer class="chan"><div class="khung">In-Phong là kênh nội dung do Hộ kinh doanh In-Phong thực hiện trên mạng xã hội, không phải cơ quan báo chí hay trang thông tin điện tử tổng hợp. · <a href="/tac-gia/phong/">Tác giả</a> · <a href="/mien-tru-trach-nhiem/">Miễn trừ trách nhiệm</a> · <a href="/chinh-sach-quyen-rieng-tu/">Quyền riêng tư</a> · <a href="/dieu-khoan-su-dung/">Điều khoản sử dụng</a> · <a href="/xoa-du-lieu/">Xóa dữ liệu</a> · © 2026 Hộ kinh doanh In-Phong<div class="dn" style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(128,128,128,.3);font-size:12.5px;line-height:1.6"><b>Thông tin doanh nghiệp · Business information</b><br>HỘ KINH DOANH IN-PHONG · IN-PHONG BUSINESS HOUSEHOLD<br>Giấy chứng nhận đăng ký hộ kinh doanh do Phòng Kinh tế, UBND xã Ngãi Tứ cấp ngày 16/12/2026.<br>Business registration certificate issued by the Economic Division, People's Committee of Ngai Tu Commune, on 16 December 2026.<br>Địa chỉ / Address: Ấp Đông Phú, xã Ngãi Tứ, tỉnh Vĩnh Long, Việt Nam (Dong Phu Hamlet, Ngai Tu Commune, Vinh Long Province, Vietnam)<br>Email: <a href="mailto:contact@inphong.com">contact@inphong.com</a></div></div></footer>
+CHAN = f"""<footer class="chan"><div class="khung">In-Phong là kênh nội dung do Hộ kinh doanh In-Phong thực hiện trên mạng xã hội, không phải cơ quan báo chí hay trang thông tin điện tử tổng hợp.{LINK_MOI} · <a href="/tac-gia/phong/">Tác giả</a> · <a href="/mien-tru-trach-nhiem/">Miễn trừ trách nhiệm</a> · <a href="/chinh-sach-quyen-rieng-tu/">Quyền riêng tư</a> · <a href="/dieu-khoan-su-dung/">Điều khoản sử dụng</a> · <a href="/xoa-du-lieu/">Xóa dữ liệu</a> · © 2026 Hộ kinh doanh In-Phong<div class="dn" style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(128,128,128,.3);font-size:12.5px;line-height:1.6"><b>Thông tin doanh nghiệp · Business information</b><br>HỘ KINH DOANH IN-PHONG · IN-PHONG BUSINESS HOUSEHOLD<br>Giấy chứng nhận đăng ký hộ kinh doanh do Phòng Kinh tế, UBND xã Ngãi Tứ cấp ngày 16/12/2026.<br>Business registration certificate issued by the Economic Division, People's Committee of Ngai Tu Commune, on 16 December 2026.<br>Địa chỉ / Address: Ấp Đông Phú, xã Ngãi Tứ, tỉnh Vĩnh Long, Việt Nam (Dong Phu Hamlet, Ngai Tu Commune, Vinh Long Province, Vietnam)<br>Email: <a href="mailto:contact@inphong.com">contact@inphong.com</a></div></div></footer>
 """
 
 JS_CLIP = """<script>document.querySelectorAll('.clip-yt button').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.parentNode.dataset.id+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f)})})</script>
@@ -547,6 +550,28 @@ def khoi_trang_chu(cac):
                  f'<p>{e(v["mo"])}</p></a><ul>{li}</ul><a class="mui" href="/{k}/">Xem chuyên mục →</a></div>')
     return (f'{BAT}\n<div class="loc-dau"><h2 id="bai-viet">Bài viết</h2></div>\n<div class="luoi-cm">' + "".join(o) + f"</div>\n{KET}")
 
+BAT_V = "<!-- BAI-VIET:BAT_DAU -->"   # trang /bai-viet/ moi
+try:
+    VATBAI = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mau5", "vatbai.json"), encoding="utf-8"))
+except (OSError, ValueError):
+    VATBAI = {}
+
+def khoi_bai_viet(cac):
+    """trang /bai-viet/: moi chuyen muc 1 khoi, bai moi nhat lam khung lon (class the) + vat ve san theo muc; nut 'Xem them' an san (JS trang mo)"""
+    o = []
+    for k, cm in CHUYEN_MUC.items():
+        ds = [c for c in cac if c["chuyen_muc"] == k]
+        if not ds: continue
+        li = []
+        for n, c in enumerate(ds):
+            vat = VATBAI.get(k, "") if n == 0 else ""
+            cls = ' class="the"' if n == 0 else ""
+            li.append(f'<li{cls}><a href="{c["_duong"]}"><b>{e(c["tieu_de"])}</b>'
+                      f'<time datetime="{c["ngay_dang"]}">{ngay_vn(c["ngay_dang"])}</time>{vat}</a></li>')
+        o.append(f'<section class="muc" id="{k}"><h2>{e(cm["ten"])}. <span>{e(cm["mo"])}</span></h2><ul class="ds">' + "".join(li)
+                 + f'</ul><button class="nut vien nut-mo" type="button" hidden>Xem thêm {max(len(ds) - 6, 0)} bài</button></section>')
+    return "".join(o)
+
 # ---------- chay ----------
 def main():
     if not A.may_chu and not os.path.isdir(os.path.join(KHO, ".git")): raise SystemExit(f"LOI – khong thay kho web '{KHO}'")
@@ -626,9 +651,16 @@ def main():
     # trang chu: chi giua 2 moc BAI-VIET
     ip = os.path.join(KHO, "index.html")
     s = open(ip, encoding="utf-8").read()
-    if BAT not in s or KET not in s: raise SystemExit("LOI – index.html chua co 2 moc BAI-VIET (Mac them 1 lan)")
-    s = s[:s.index(BAT)] + khoi_trang_chu(cac) + s[s.index(KET) + len(KET):]
-    viet["index.html"] = s
+    BV_P = os.path.join(KHO, "bai-viet", "index.html")   # TRANG MOI (24/12/2026): /bai-viet/ giua 2 moc BAI-VIET (khong kem chu thich)
+    bv = open(BV_P, encoding="utf-8").read() if os.path.isfile(BV_P) else ""
+    CO_BV = BAT_V in bv and KET in bv
+    CO_CU = BAT in s and KET in s
+    if not CO_BV and not CO_CU: raise SystemExit("LOI – khong co cho ghi danh sach bai: trang moi thieu bai-viet/index.html (moc BAI-VIET), trang cu thieu 2 moc BAI-VIET trong index.html – KHONG ghi gi")
+    if CO_CU:
+        s = s[:s.index(BAT)] + khoi_trang_chu(cac) + s[s.index(KET) + len(KET):]
+        viet["index.html"] = s
+    if CO_BV:
+        viet["bai-viet/index.html"] = bv[:bv.index(BAT_V)] + BAT_V + khoi_bai_viet(cac) + bv[bv.index(KET):]
     # sitemap: giu dong ngoai phan bai, thay phan bai
     sp = os.path.join(KHO, "sitemap.xml")
     cu = re.findall(r"<url><loc>(.*?)</loc><lastmod>(.*?)</lastmod></url>", open(sp, encoding="utf-8").read())
