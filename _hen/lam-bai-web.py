@@ -520,7 +520,7 @@ def trang_cm(k, cac):
 def trang_tac_gia(cac):
     url = TAC_GIA["url"]
     g = [{"@type": "ProfilePage", "url": url, "inLanguage": "vi", "mainEntity": {"@type": "Person", "@id": url + "#nguoi", "name": TAC_GIA["ten"], "url": url,
-          "worksFor": {"@id": WEB + "/#org"}, "sameAs": ["https://www.youtube.com/@inphongvn", FB_TRANG, "https://www.tiktok.com/@phongmuagiare"]}},
+          "worksFor": {"@id": WEB + "/#org"}, "sameAs": ["https://www.youtube.com/@inphongvn", FB_TRANG, "https://www.tiktok.com/@inphong.com"]}},
          vet_ld([("Trang chủ", WEB + "/"), (TAC_GIA["hien"], url)])]
     ds = sorted(cac, key=lambda c: c["ngay_dang"], reverse=True)
     return (dau_trang(f'{TAC_GIA["hien"]} | In-Phong', "Phong làm kênh video ngắn In-Phong và viết các bài trên inphong.com. Cách Phong chọn đề, kiểm nguồn và sửa khi sai.",
