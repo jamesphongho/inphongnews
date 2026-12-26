@@ -322,64 +322,70 @@ FONT_CSS = "".join(
     for bo, u in (("vietnamese", "U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB"),
                   ("latin", "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD")))
 
-CSS = FONT_CSS + """/* bai.css – lam-bai-web.py tu sinh, khong sua tay. Mau + font giong trang chu inphong.com */
-:root{--xanh:#1E6BFF;--xanh-dam:#0a3fb0;--do:#E5252A;--nen:#f3f4f7;--o:#fff;--chu:#12141a;--chu2:#545b69;--ke:#e2e5ec;color-scheme:light}
-html[data-toi]{--xanh:#5b93ff;--nen:#0a0b0e;--o:#14161b;--chu:#eef0f5;--chu2:#a9b0bc;--ke:#262a33;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--nen);color:var(--chu);font:17.5px/1.75 "Be Vietnam Pro",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--xanh)}
-.khung{max-width:760px;margin:0 auto;padding:0 22px}
-.dau{background:var(--o);border-bottom:1px solid var(--ke)}
-.dau .khung{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1100px;padding:12px 22px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--xanh);font-weight:800;font-size:20px}
-.logo svg{width:40px;height:40px;border-radius:9px}
-.logo span{white-space:nowrap}.logo .chu-logo{display:block;height:28px;width:auto}.nav-nho{display:none}
-.dau nav{display:flex;gap:18px;font-size:15px;font-weight:600}.dau nav a{color:var(--chu);text-decoration:none}.dau nav a:hover{color:var(--xanh)}
-.vet{font-size:14px;color:var(--chu2);margin:26px 0 0}.vet a{color:var(--chu2)}.vet a:hover{color:var(--xanh)}
-h1{font-size:clamp(30px,5vw,44px);line-height:1.25;letter-spacing:-.025em;font-weight:800;margin:12px 0 14px}
-h2{font-size:24px;line-height:1.25;letter-spacing:-.015em;margin:40px 0 10px;font-weight:800}
-h3{font-size:19px;line-height:1.3;margin:28px 0 8px}
-.dong-tg{font-size:14.5px;color:var(--chu2);margin:0 0 20px}.dong-tg a{color:var(--chu2)}
-.sapo{font-size:19.5px;line-height:1.65;font-weight:600;margin:0 0 22px}
+CSS = """/* bai.css – lam-bai-web.py tu sinh, khong sua tay. Kieu Apple (27/12/2026): dung chung khung-apple.css cho menu + chan trang; file nay chi con phan noi dung bai/chuyen muc/van ban. */
+:root{--nen:#fff;--o:#f5f5f7;--chu:#1d1d1f;--chu2:#6e6e73;--ke:#d2d2d7;--do:#E5252A;color-scheme:light}
+html[data-toi]{--nen:#0a0b0e;--o:#14161b;--chu:#eef0f5;--chu2:#a9b0bc;--ke:#2a2e38;--muc:#eef0f5;--mo:#a9b0bc;--xam:#14161b;--lk:#6ea2ff;color-scheme:dark}
+html[data-toi] header{background:rgba(10,11,14,.8);box-shadow:0 1px rgba(255,255,255,.08)}
+html[data-toi] header a.v{color:rgba(255,255,255,.85)}html[data-toi] header a.v:hover,html[data-toi] header a.v[aria-current]{color:#fff}
+html[data-toi] .menu{background:#0a0b0e}html[data-toi] .menu li a{color:#eef0f5}
+body{background:var(--nen);color:var(--chu)}
+footer{margin-top:72px}
+.hep{width:min(760px,100% - 44px);margin-inline:auto;padding-bottom:8px}.rong{width:min(1080px,100% - 44px);margin-inline:auto;padding-bottom:8px}
+.hep a:not(.nut):not(.the-bai),.rong a:not(.nut):not(.the-bai){color:var(--lk)}
+.vet{font-size:14px;line-height:1.4286;letter-spacing:-.016em;color:var(--chu2);margin:28px 0 0}.vet a{color:var(--chu2)!important}.vet a:hover{color:var(--lk)!important}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.0835;letter-spacing:-.002em;font-weight:600;margin:14px 0 16px}
+h1 span{color:var(--lk)}
+.hep>h1:first-child{margin-top:44px}
+h2{font-size:28px;line-height:1.1429;letter-spacing:.007em;font-weight:600;margin:44px 0 12px}
+h3{font-size:21px;line-height:1.19;letter-spacing:.011em;font-weight:600;margin:30px 0 8px}
+.dong-tg{font-size:14px;line-height:1.4286;letter-spacing:-.016em;color:var(--chu2);margin:0 0 22px}.dong-tg a{color:var(--chu2)!important;text-decoration:underline;text-underline-offset:2px}
+.sapo{font-size:21px;line-height:1.4;font-weight:600;letter-spacing:.011em;margin:0 0 24px}
+.noi{font-size:18px;line-height:1.62;letter-spacing:-.011em}
 .sapo,.noi p,.noi li,.noi td,.ti-tin p,code{overflow-wrap:anywhere}
 td code{overflow-wrap:normal;white-space:nowrap}
-.anh-trong{margin:0 0 18px}.anh-trong img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--ke);display:block;margin:0 auto}
-.anh-trong figcaption{font-size:13.5px;color:var(--chu2);margin-top:6px;text-align:center}
-.bia{margin:0 0 24px}.bia img{width:100%;height:auto;border-radius:16px;display:block;background:var(--ke)}
-.bia figcaption{font-size:13px;color:var(--chu2);margin-top:6px}
-.ti-tin{display:flex;gap:14px;align-items:flex-start;background:var(--o);border:1px solid var(--ke);border-left:4px solid var(--do);border-radius:14px;padding:14px 16px;margin:0 0 24px}
-.ti-tin b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--do)}
-.ti-tin p{margin:2px 0 0;font-size:18px;font-weight:600;line-height:1.5}
-.clip{margin:0 0 26px}
-.clip-yt{position:relative;max-width:340px;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;margin:0 auto}
+.cap{font-size:14px;line-height:1.4286;color:var(--chu2);margin-top:6px}
+.mo{font-size:21px;line-height:1.381;letter-spacing:.011em;color:var(--chu2);margin:0}
+.noi p,.noi li{margin:0 0 14px;color:var(--chu)}.noi ul,.noi ol{padding-left:24px;margin:0 0 14px}.noi ul{list-style:disc}.noi ol{list-style:decimal}.noi li{margin:0 0 8px}
+.hep>ul:not([class]){list-style:disc;padding-left:22px}.hep>ul:not([class]) li{margin:6px 0}
+.anh-trong{margin:0 0 18px}.anh-trong img{max-width:100%;height:auto;border-radius:18px;display:block;margin:0 auto}
+.anh-trong figcaption{font-size:14px;color:var(--chu2);margin-top:6px;text-align:center}
+.bia{margin:0 0 26px}.bia img{width:100%;height:auto;border-radius:22px;display:block;background:var(--ke)}
+.bia figcaption{font-size:14px;color:var(--chu2);margin-top:6px}
+.ti-tin{display:flex;gap:14px;align-items:flex-start;background:var(--o);border-left:4px solid var(--do);border-radius:0 18px 18px 0;padding:16px 20px;margin:0 0 26px}
+.ti-tin b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--do)}
+.ti-tin p{margin:2px 0 0;font-size:19px;font-weight:600;line-height:1.4;letter-spacing:.012em}
+.clip{margin:0 0 28px}
+.clip-yt{position:relative;max-width:340px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;margin:0 auto}
 .clip-yt button,.clip-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000}
 .clip-yt img{width:100%;height:100%;object-fit:cover;opacity:.92}
 .clip-yt .phat{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--do);box-shadow:0 6px 24px rgb(0 0 0/.35)}
 .clip-yt .phat::after{content:"";position:absolute;left:30px;top:22px;border:16px solid transparent;border-left:24px solid #fff;border-right:0}
-.nut3{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0}
-.nut3 a{font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--ke);background:var(--o);color:var(--chu);border-radius:999px;padding:7px 16px}
-.nut3 a:hover{border-color:var(--xanh);color:var(--xanh)}
-.noi p,.noi li{margin:0 0 14px}.noi ul,.noi ol{padding-left:22px;margin:0 0 14px}.noi li{margin:0 0 8px}
-.noi blockquote{margin:0 0 16px;padding:10px 16px;border-left:4px solid var(--xanh);background:var(--o);border-radius:0 12px 12px 0}
-.bang{overflow-x:auto;margin:0 0 18px}.bang table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--o)}
-.bang th,.bang td{border:1px solid var(--ke);padding:8px 12px;text-align:left;vertical-align:top}.bang th{background:var(--nen)}
-code{font-size:.9em;background:var(--o);border:1px solid var(--ke);border-radius:6px;padding:1px 6px;word-break:break-all}
-.nguon{background:var(--o);border:1px solid var(--ke);border-radius:16px;padding:6px 20px 4px;margin:36px 0 0;font-size:15px}
-.nguon h2{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--xanh);margin:14px 0 8px}
-.doc-them{margin:30px 0 0}.doc-them h2{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--xanh);margin:0 0 12px}
-.luoi-bai{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:0;padding:0;list-style:none}
-.the-bai{display:flex;flex-direction:column;background:var(--o);border:1px solid var(--ke);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--chu);height:100%;transition:transform .25s,border-color .25s}
-.the-bai:hover{transform:translateY(-3px);border-color:var(--xanh)}
+.nut3{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:12px 0 0;font-size:14px;color:var(--chu2)}
+.nut3 a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;text-decoration:none;background:var(--o);color:var(--chu)!important;border-radius:99px;padding:8px 18px}
+.nut3 a:hover{background:var(--ke)}
+.noi blockquote{margin:0 0 16px;padding:12px 20px;border-left:4px solid var(--xanh);background:var(--o);border-radius:0 18px 18px 0}
+.bang{overflow-x:auto;margin:0 0 18px}.bang table{border-collapse:collapse;width:100%;font-size:16px;background:var(--nen)}
+.bang th,.bang td{border:1px solid var(--ke);padding:8px 12px;text-align:left;vertical-align:top}.bang th{background:var(--o)}
+code{font-size:.9em;background:var(--o);border-radius:6px;padding:1px 6px;word-break:break-all}
+.nguon{background:var(--o);border-radius:22px;padding:8px 24px 6px;margin:40px 0 0;font-size:15px}
+.nguon h2{font-size:17px;line-height:1.2353;letter-spacing:-.022em;margin:14px 0 8px}
+.doc-them{margin:44px 0 0}.doc-them h2{font-size:21px;line-height:1.19;letter-spacing:.011em;margin:0 0 14px}
+.luoi-bai{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.the-bai{display:flex;flex-direction:column;background:var(--o);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--chu);height:100%;transition:box-shadow .25s}
+.the-bai:hover{box-shadow:0 10px 30px -14px rgba(0,0,0,.35)}
 .the-bai img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--ke)}
-.the-bai span{display:block;padding:12px 14px 14px}.the-bai small{display:block;font-size:12.5px;color:var(--chu2)}
-.the-bai b{display:block;font-size:16.5px;line-height:1.35;margin-top:4px}
-.cuoi{margin:30px 0 0;padding:18px 20px;border-radius:16px;background:var(--o);border:1px solid var(--ke);font-size:15px;color:var(--chu2)}
-.cuoi p{margin:0 0 6px}.cuoi .moi{margin:10px 0 0;font-weight:700;color:var(--chu)}
-.mo-cm{font-size:18px;color:var(--chu2);margin:0 0 26px}
-.chan{border-top:1px solid var(--ke);margin-top:56px;padding:22px 0 40px;font-size:13.5px;color:var(--chu2)}.chan .khung{max-width:1100px}
-.chan a{color:var(--xanh)}
-@media (max-width:600px){body{font-size:17px}.sapo{font-size:18px}h2{font-size:21px}.dau nav{gap:12px;font-size:14px}.nav-cm{display:none}.nav-nho{display:inline}}
-@media (min-width:601px) and (max-width:900px){.dau nav{gap:12px;font-size:13.5px}}
+.the-bai span{display:block;padding:14px 18px 18px}.the-bai small{display:block;font-size:14px;line-height:1.4286;letter-spacing:-.016em;color:var(--chu2)}
+.the-bai b{display:block;font-size:19px;line-height:1.26;letter-spacing:.012em;margin-top:4px;font-weight:600}
+.cuoi{margin:36px 0 0;padding:20px 24px;border-radius:22px;background:var(--o);font-size:14px;line-height:1.4286;color:var(--chu2)}
+.cuoi p{margin:0 0 6px}.cuoi .moi{margin:10px 0 0;font-weight:600;color:var(--chu)}
+.mo-cm{font-size:21px;line-height:1.381;letter-spacing:.011em;color:var(--chu2);margin:0 0 28px}
+.kenh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kenh a{display:block;border-radius:22px;padding:20px 22px;background:var(--o);color:var(--chu)!important;text-decoration:none}
+.kenh a:hover{box-shadow:0 10px 30px -14px rgba(0,0,0,.35)}
+.kenh b{display:block;font-size:19px;line-height:1.26;font-weight:600}.kenh span{font-size:14px;color:var(--chu2)}.kenh em{font-style:normal;color:var(--lk);font-weight:600;font-size:14px}
+.lien-he a{font-weight:600}
+@media (max-width:734px){h1{font-size:32px;line-height:1.125;letter-spacing:.002em}h2{font-size:24px}.sapo,.mo,.mo-cm{font-size:19px}.noi{font-size:17px}.ti-tin p{font-size:17px}.kenh{grid-template-columns:1fr}.luoi-bai{grid-template-columns:minmax(0,1fr)}.nguon{padding-inline:20px}footer{margin-top:56px}}
+@media (prefers-reduced-motion:reduce){.the-bai{transition:none}}
 """
 
 # TRANG_MOI: kho co trang /bai-viet/ (mau 5, 24/12/2026) -> menu/chan trang them Bai viet, Video, Quan ly shop; chua co thi giu y nhu cu
@@ -387,12 +393,19 @@ TRANG_MOI = os.path.isfile(os.path.join(KHO, "bai-viet", "index.html"))
 LINK_MOI = ' · <a href="/bai-viet/">Bài viết</a> · <a href="/video/">Video</a> · <a href="https://ipbiz.inphong.com">IPBiz</a>' if TRANG_MOI else ""
 NAV = "".join('<a class="nav-cm" href="/%s/">%s</a>' % (k, e(v["ten"])) for k, v in CHUYEN_MUC.items()) + ('<a class="nav-cm" href="/video/">Video</a><a class="nav-cm" href="https://ipbiz.inphong.com">IPBiz</a><a class="nav-nho" href="/bai-viet/">Bài viết</a>' if TRANG_MOI else '<a class="nav-nho" href="/#bai-viet">Chuyên mục</a>')
 
+DAU_APPLE = '<header><div class="khung"><a class="logo" href="/" aria-label="In-Phong. về trang chủ"><img class="ip" src="/anh/logo-ip.svg" alt="" width="28" height="22"><img class="chu-ip" src="/anh/logo-ip-chu.svg" alt="" width="54" height="13"></a><nav class="chinh" aria-label="Chính"><a class="v" href="/bai-viet/">Bài viết</a><a class="v" href="/video/">Video</a><a class="v" href="/">IPBiz</a><a class="v" href="https://ipbiz.inphong.com">Vào app</a><a class="nut" href="https://beta.inphong.com/dung-thu">Dùng thử</a></nav><button class="mm" type="button" id="mm" aria-label="Mở menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8.500h18M3 15.500h18"/></svg></button><dialog class="menu" id="menu" aria-label="Menu"><button class="dong" type="button" aria-label="Đóng menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><ul><li><a href="/bai-viet/">Bài viết</a></li><li><a href="/video/">Video</a></li><li><a href="/">IPBiz</a></li><li><a href="https://ipbiz.inphong.com">Vào app</a></li><li><a href="https://beta.inphong.com/dung-thu">Dùng thử</a></li></ul></dialog></div></header>'
+FTR_APPLE = '<footer id="lien-he"><div class="khung">\n<div class="cot">\n<div class="c"><h3>Bài viết</h3><ul><li><a href="/bai-viet/">Tất cả bài viết</a></li><li><a href="/vi-sao/">Tí Tin hỏi vì sao</a></li><li><a href="/meo-cong-nghe/">Mẹo công nghệ</a></li><li><a href="/tui-tien-thu-tuc/">Túi tiền &amp; thủ tục</a></li><li><a href="/cong-nghe-ai/">Công nghệ – AI dễ hiểu</a></li><li><a href="/tac-gia/phong/">Tác giả</a></li></ul></div>\n<div class="c"><h3>Video</h3><ul><li><a href="/video/">Tất cả video</a></li></ul></div>\n<div class="c"><h3>Kênh</h3><ul><li><a href="https://www.tiktok.com/@inphong.com">TikTok</a></li><li><a href="https://www.facebook.com/gocnhininphong">Facebook</a></li><li><a href="https://www.youtube.com/@inphongvn">YouTube</a></li></ul></div>\n<div class="c"><h3>IPBiz</h3><ul><li><a href="/#tinh">Tính thử 1 đơn</a></li><li><a href="https://beta.inphong.com/dung-thu">Dùng thử</a></li><li><a href="https://ipbiz.inphong.com">Vào app</a></li><li><a href="/#moi">Đăng ký</a></li></ul></div>\n<div class="c"><h3>Pháp lý</h3><ul><li><a href="/dieu-khoan-su-dung/">Điều khoản sử dụng</a></li><li><a href="/chinh-sach-quyen-rieng-tu/">Quyền riêng tư</a></li><li><a href="/xoa-du-lieu/">Xóa dữ liệu</a></li><li><a href="/mien-tru-trach-nhiem/">Miễn trừ trách nhiệm</a></li></ul></div>\n<div class="c"><h3>Liên hệ</h3><ul><li>Góp ý, báo sai sót hoặc hợp tác:<br><a href="mailto:contact@inphong.com">contact@inphong.com</a></li><li>Hỗ trợ app IPBiz:<br><a href="mailto:hotro@inphong.com">hotro@inphong.com</a></li></ul></div>\n</div>\n<div class="dn"><div><p><b>HỘ KINH DOANH IN-PHONG</b></p><p>Giấy chứng nhận đăng ký hộ kinh doanh do Phòng Kinh tế, UBND xã Ngãi Tứ cấp ngày 16/12/2026.</p><p>Địa chỉ: Ấp Đông Phú, xã Ngãi Tứ, tỉnh Vĩnh Long, Việt Nam</p></div><div lang="en"><p><b>IN-PHONG BUSINESS HOUSEHOLD</b></p><p>Business registration certificate issued by the Economic Division, People\'s Committee of Ngai Tu Commune, on 16 December 2026.</p><p>Address: Dong Phu Hamlet, Ngai Tu Commune, Vinh Long Province, Vietnam</p></div><div><p><b>In-Phong.</b> không phải cơ quan báo chí hay trang thông tin điện tử tổng hợp. App IPBiz không phải của TikTok.</p></div></div>\n<div class="day"><p>© 2026 <b>In-Phong.</b></p><ul class="phap" aria-label="Liên kết pháp lý"><li><a href="/chinh-sach-quyen-rieng-tu/">Chính sách riêng tư</a></li><li><a href="/dieu-khoan-su-dung/">Điều khoản</a></li><li><a href="/xoa-du-lieu/">Xóa dữ liệu</a></li></ul></div>\n</div></footer>'
+MENU_JS = "{const m=document.getElementById('menu');document.getElementById('mm').onclick=()=>m.showModal();m.querySelector('.dong').onclick=()=>m.close();m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>m.close()));\nconst c=document.querySelector('.cot'),q=matchMedia('(max-width:734px)'),H=[...c.querySelectorAll('h3')].map(h=>[h,h.textContent]);const f=()=>{c.classList.toggle('gap',q.matches);for(const[h,t]of H){h.textContent='';if(!q.matches){h.textContent=t;continue}const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-expanded','false');b.onclick=()=>b.setAttribute('aria-expanded',h.parentNode.classList.toggle('mo-ra'));h.append(b)}};q.addEventListener('change',f);f()}"
+def ap_cur(h, url):
+    """danh dau muc dang xem tren menu (aria-current)"""
+    return h.replace('<a class="v" href="%s">' % url, '<a class="v" href="%s" aria-current="page">' % url, 1) if url else h
+
 def dau_trang(tieu, mo_ta, url, anh, loai_og="article", them="", cho_index=True):
     return f"""<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(tieu)}</title>
 <meta name="description" content="{e(mo_ta)}">
 <meta name="robots" content="{'max-image-preview:large' if cho_index else 'noindex'}">
@@ -407,19 +420,17 @@ def dau_trang(tieu, mo_ta, url, anh, loai_og="article", them="", cho_index=True)
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="In-Phong">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1E6BFF">
+<meta name="theme-color" content="#f5f5f7">
 <link rel="icon" href="/favicon.svg">
-<link rel="preload" href="/font/be-vietnam-pro-vietnamese-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/khung-apple.css">
 <link rel="stylesheet" href="/bai.css">
 <script>(function(){{var h=document.documentElement,l=null;try{{l=localStorage.getItem('nen')}}catch(e){{}}if(l==='toi'||(!l&&matchMedia('(prefers-color-scheme:dark)').matches))h.dataset.toi=''}})()</script>
 {them}</head>
 <body>
-<header class="dau"><div class="khung"><a class="logo" href="/" aria-label="In-Phong – trang chủ">{LOGO_SVG.replace('width="72" height="72"', 'aria-hidden="true"')}<img class="chu-logo" src="/anh/logo-chu.svg" alt="" width="140" height="28"></a>
-<nav aria-label="Chuyên mục">{NAV}</nav></div></header>
+{DAU_APPLE}
 """
 
-CHAN = f"""<footer class="chan"><div class="khung">In-Phong là kênh nội dung do Hộ kinh doanh In-Phong thực hiện trên mạng xã hội, không phải cơ quan báo chí hay trang thông tin điện tử tổng hợp.{LINK_MOI} · <a href="/tac-gia/phong/">Tác giả</a> · <a href="/mien-tru-trach-nhiem/">Miễn trừ trách nhiệm</a> · <a href="/chinh-sach-quyen-rieng-tu/">Quyền riêng tư</a> · <a href="/dieu-khoan-su-dung/">Điều khoản sử dụng</a> · <a href="/xoa-du-lieu/">Xóa dữ liệu</a> · © 2026 Hộ kinh doanh In-Phong<div class="dn" style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(128,128,128,.3);font-size:12.5px;line-height:1.6"><b>Thông tin doanh nghiệp · Business information</b><br>HỘ KINH DOANH IN-PHONG · IN-PHONG BUSINESS HOUSEHOLD<br>Giấy chứng nhận đăng ký hộ kinh doanh do Phòng Kinh tế, UBND xã Ngãi Tứ cấp ngày 16/12/2026.<br>Business registration certificate issued by the Economic Division, People's Committee of Ngai Tu Commune, on 16 December 2026.<br>Địa chỉ / Address: Ấp Đông Phú, xã Ngãi Tứ, tỉnh Vĩnh Long, Việt Nam (Dong Phu Hamlet, Ngai Tu Commune, Vinh Long Province, Vietnam)<br>Email: <a href="mailto:contact@inphong.com">contact@inphong.com</a></div></div></footer>
-"""
+CHAN = FTR_APPLE + "<script>" + MENU_JS + "</script>\n"
 
 JS_CLIP = """<script>document.querySelectorAll('.clip-yt button').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.parentNode.dataset.id+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f)})})</script>
 """
@@ -476,7 +487,7 @@ def trang_bai(b, cac):
         g.insert(0 if b["loai"] == "clip" else 1, video_ld(b))
     o = [dau_trang(f'{b["tieu_de"]} | In-Phong', b["mo_ta"], url, WEB + b["_anh"], "article" if b["loai"] == "bai" else "video.other",
                    ld({"@context": "https://schema.org", "@graph": g}), b.get("an", "").lower() not in ("co", "có")),
-         '<main class="khung">\n',
+         '<main class="hep">\n',
          f'<p class="vet"><a href="/">Trang chủ</a> › <a href="/{b["chuyen_muc"]}/">{cm["bieu"]} {e(cm["ten"])}</a></p>\n',
          f'<h1>{e(b["tieu_de"])}</h1>\n',
          f'<p class="dong-tg">Viết bởi <a href="/tac-gia/phong/" rel="author">{e(TAC_GIA["hien"])}</a> · Đăng {ngay_vn(b["ngay_dang"])}'
@@ -514,7 +525,7 @@ def trang_cm(k, cac):
     than = ('<ul class="luoi-bai">' + "".join(the_bai(c) for c in ds) + "</ul>") if ds else "<p>Bài đầu tiên của chuyên mục này sắp lên.</p>"
     khac = " · ".join(f'<a href="/{x}/">{v["bieu"]} {e(v["ten"])}</a>' for x, v in CHUYEN_MUC.items() if x != k)
     return (dau_trang(tieu, f'{cm["ten"]}: {cm["mo"]} Bài viết của In-Phong, có nguồn rõ ràng.', url, WEB + "/anh/og.jpg", "website", them, ds)
-            + f'<main class="khung">\n<p class="vet"><a href="/">Trang chủ</a></p>\n<h1>{cm["bieu"]} {e(cm["ten"])}</h1>\n<p class="mo-cm">{e(cm["mo"])}</p>\n{than}\n'
+            + f'<main class="rong">\n<p class="vet"><a href="/">Trang chủ</a></p>\n<h1>{cm["bieu"]} {e(cm["ten"])}</h1>\n<p class="mo-cm">{e(cm["mo"])}</p>\n{than}\n'
             + f'<p class="vet" style="margin-top:34px">Chuyên mục khác: {khac}</p>\n</main>\n' + CHAN + "</body>\n</html>\n")
 
 def trang_tac_gia(cac):
@@ -525,7 +536,7 @@ def trang_tac_gia(cac):
     ds = sorted(cac, key=lambda c: c["ngay_dang"], reverse=True)
     return (dau_trang(f'{TAC_GIA["hien"]} | In-Phong', "Phong làm kênh video ngắn In-Phong và viết các bài trên inphong.com. Cách Phong chọn đề, kiểm nguồn và sửa khi sai.",
                       url, WEB + "/anh/og.jpg", "profile", ld({"@context": "https://schema.org", "@graph": g}))
-            + f"""<main class="khung noi">
+            + f"""<main class="hep noi">
 <p class="vet"><a href="/">Trang chủ</a></p>
 <h1>{e(TAC_GIA["hien"])}</h1>
 <p class="sapo">Phong làm kênh video ngắn In-Phong (Hộ kinh doanh In-Phong) trên TikTok, Facebook (Góc Nhìn In-Phong) và YouTube, và viết các bài trên trang này.</p>
@@ -646,8 +657,8 @@ def main():
     an = [b for b in cac if b.get("an", "").lower() in ("co", "có")]   # "an: co" = trang an (bai thu): co trang, noindex, khong vao danh sach nao
     cac = [b for b in cac if b not in an]
     viet = {"bai.css": CSS, "tac-gia/phong/index.html": trang_tac_gia(cac)}
-    for k in CHUYEN_MUC: viet[f"{k}/index.html"] = trang_cm(k, cac)
-    for b in cac + an: viet[b["_duong"].strip("/") + "/index.html"] = trang_bai(b, cac)
+    for k in CHUYEN_MUC: viet[f"{k}/index.html"] = ap_cur(trang_cm(k, cac), "/bai-viet/")
+    for b in cac + an: viet[b["_duong"].strip("/") + "/index.html"] = ap_cur(trang_bai(b, cac), "/bai-viet/")
     # trang chu: chi giua 2 moc BAI-VIET
     ip = os.path.join(KHO, "index.html")
     s = open(ip, encoding="utf-8").read()

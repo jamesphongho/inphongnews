@@ -16,7 +16,7 @@ p{text-wrap:pretty}a{color:var(--xanh);text-decoration:none}a:hover{text-decorat
 .cham{color:#E5252A}[hidden]{display:none!important}.an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* ---- menu trên cùng: cao 44px, nền xám nhạt mờ, chữ 12px, dàn đều ---- */
 header{position:sticky;top:0;z-index:20;background:rgba(245,245,247,.8);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);box-shadow:0 1px rgba(0,0,0,.06)}
-header .khung{display:flex;align-items:center;height:var(--dau);width:min(1024px,100% - 44px)}
+header .khung{display:flex;align-items:center;height:var(--dau);width:min(1080px,100% - 44px)}
 .logo{min-height:44px;display:flex;align-items:center;gap:8px;flex:none}.logo svg.ip{height:22px;width:auto}.logo svg.chu-ip{height:13px;width:auto;display:block}
 .chinh{flex:1;display:flex;align-items:center;justify-content:space-between;margin-left:clamp(20px,4vw,56px)}
 header a.v{color:rgba(0,0,0,.8);font-size:12px;line-height:44px;letter-spacing:-.01em;white-space:nowrap;display:block}header a.v:hover{color:#000;text-decoration:none}header a.v[aria-current]{color:#000}
@@ -27,7 +27,7 @@ header .nut{min-height:28px;padding:2px 12px;font-size:12px;line-height:1.33;let
 .mm,.dong{width:44px;height:44px;border:0;background:none;color:var(--muc);cursor:pointer;padding:0;place-items:center}.dong{display:grid}
 /* ---- chân trang kiểu thư mục: nền #f5f5f7, chữ 12px xám ---- */
 footer{background:var(--xam);padding-block:20px 22px;font-size:12px;line-height:1.3334;color:var(--mo);letter-spacing:-.01em}
-footer .khung{width:min(1024px,100% - 44px)}
+footer .khung{width:min(1080px,100% - 44px)}
 .cot{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 16px;padding-bottom:12px}.cot h3{font-size:12px;line-height:1.3334;letter-spacing:-.01em;margin:0 0 6px;color:var(--muc);font-weight:600}
 .cot li{padding-block:2px}.cot li a,.phap a{color:var(--mo);display:inline-block;padding-block:3px}.cot li a:hover,.phap a:hover{color:var(--muc);text-decoration:underline}.cot a[href^=mailto]{color:var(--lk)}
 .dn{border-top:1px solid var(--ke);padding-top:12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px 28px;font-size:11px;line-height:1.36;letter-spacing:-.005em}.dn b{color:var(--muc);font-weight:600}.dn p+p{margin-top:2px}
