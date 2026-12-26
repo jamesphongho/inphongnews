@@ -384,8 +384,8 @@ code{font-size:.9em;background:var(--o);border:1px solid var(--ke);border-radius
 
 # TRANG_MOI: kho co trang /bai-viet/ (mau 5, 24/12/2026) -> menu/chan trang them Bai viet, Video, Quan ly shop; chua co thi giu y nhu cu
 TRANG_MOI = os.path.isfile(os.path.join(KHO, "bai-viet", "index.html"))
-LINK_MOI = ' · <a href="/bai-viet/">Bài viết</a> · <a href="/video/">Video</a> · <a href="https://quanly.inphong.com">Quản lý shop</a>' if TRANG_MOI else ""
-NAV = "".join('<a class="nav-cm" href="/%s/">%s</a>' % (k, e(v["ten"])) for k, v in CHUYEN_MUC.items()) + ('<a class="nav-cm" href="/video/">Video</a><a class="nav-cm" href="https://quanly.inphong.com">Quản lý shop</a><a class="nav-nho" href="/bai-viet/">Bài viết</a>' if TRANG_MOI else '<a class="nav-nho" href="/#bai-viet">Chuyên mục</a>')
+LINK_MOI = ' · <a href="/bai-viet/">Bài viết</a> · <a href="/video/">Video</a> · <a href="https://ipbiz.inphong.com">IPBiz</a>' if TRANG_MOI else ""
+NAV = "".join('<a class="nav-cm" href="/%s/">%s</a>' % (k, e(v["ten"])) for k, v in CHUYEN_MUC.items()) + ('<a class="nav-cm" href="/video/">Video</a><a class="nav-cm" href="https://ipbiz.inphong.com">IPBiz</a><a class="nav-nho" href="/bai-viet/">Bài viết</a>' if TRANG_MOI else '<a class="nav-nho" href="/#bai-viet">Chuyên mục</a>')
 
 def dau_trang(tieu, mo_ta, url, anh, loai_og="article", them="", cho_index=True):
     return f"""<!DOCTYPE html>
