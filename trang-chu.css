@@ -151,3 +151,32 @@ a{color:var(--lk)}.nut,.nut:hover,.nut-chuyen,.bvs a,.menu li a{color:#fff}.nut.
 .nhap input{min-height:44px}
 .ghi-sap a,.thu a:not(.nut){color:var(--lk)}
 .menu .dong{right:14px}.dong:focus-visible{outline-offset:-3px}
+
+/* PHỐI MÀU ĐỎ-TRẮNG (27/12, anh chọn phương án C): đỏ hành động #E22C30 (đạt AA với chữ trắng), trắng mây #F8FAFC */
+/* A: nút đỏ + nền trắng mây */
+:root{--xam:#F8FAFC;--nhat:#F8FAFC}
+.nut,header .nut,.nut-chuyen{background:#E22C30;border-color:#E22C30;color:#fff}
+.nut:hover,header .nut:hover,.nut-chuyen:hover{background:#d4262a;border-color:#d4262a}
+.nut.vien{background:transparent;color:#1758d6;border-color:#1758d6}.nut.vien:hover{background:rgba(23,88,214,.08)}
+footer{background:#F8FAFC}
+
+/* B: A + điểm nhấn đỏ nhỏ */
+.dau h1::after{content:"";display:block;width:55px;height:4px;background:#EB2F33;margin:26px auto 0;border-radius:2px}
+header a.on,header a[aria-current]{box-shadow:inset 0 -2px 0 #EB2F33}
+.to-cao i{background:#EB2F33!important}.to-cao b{color:#D62829}
+.buoc b{color:#D62829}
+.ten{color:#D62829;font-weight:700;letter-spacing:.02em}
+
+/* C: B + khối đỏ đặc cho phần "Bắt đầu" và nền trắng mây nổi */
+.o.dau{background:linear-gradient(180deg,#fff 0%,#F8FAFC 55%,#e6eefb 100%)}
+.o.bat{background:#E22C30;color:#fff}.o.bat h2,.o.bat>.khung>.phu-de{color:#fff}
+.o.bat .buoc b{color:#fff}
+.o.bat .nut{background:#1758d6;border-color:#1758d6}.o.bat .nut:hover{background:#1249b5}
+.canh{background:#F8FAFC}.nha{background:#fff}
+
+/* sửa chữ chìm: chữ trong thẻ trắng của khối đỏ phải tối; thanh menu đặc */
+.o.bat .duong,.o.bat .duong>div{color:#1d1d1f}
+.o.bat .duong h3{color:#1d1d1f}
+.o.bat .duong p,.o.bat .duong .co-ma{color:#52617a}
+.o.bat .duong a:not(.nut){color:#1758d6}
+header{background:rgba(248,250,252,.96)}
