@@ -2,6 +2,8 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<!-- Nối TikTok cho IPBiz: TikTok đưa khách về inphong.com kèm auth_code + state, đoạn này chuyển ngay về app. Không ghi, không lưu mã. Đặt ĐẦU <head>, trước mọi ảnh và mã khác. -->
+<script>(function(){try{var p=new URLSearchParams(location.search),a=p.getAll('auth_code'),s=p.getAll('state');if(a.length!==1||s.length!==1||!/^[A-Za-z0-9_.-]{10,300}$/.test(a[0])||!/^b?[0-9a-f]{64}$/.test(s[0]))return;location.replace((s[0].length===65?'https://beta.inphong.com/noi-tiktok':'https://ipbiz.inphong.com/noi-tiktok')+'?auth_code='+encodeURIComponent(a[0])+'&state='+s[0]);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>IPBiz của In-Phong – Bạn lo bán, IPBiz lo sổ</title>
 <meta name="description" content="IPBiz của In-Phong. cho người bán TikTok Shop: thấy shop đang lãi hay lỗ, tiền đang nằm ở đâu. Bạn lo bán, IPBiz lo sổ.">
