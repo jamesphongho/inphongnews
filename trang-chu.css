@@ -180,3 +180,10 @@ header a.on,header a[aria-current]{box-shadow:inset 0 -2px 0 #EB2F33}
 .o.bat .duong p,.o.bat .duong .co-ma{color:#52617a}
 .o.bat .duong a:not(.nut){color:#1758d6}
 header{background:rgba(248,250,252,.96)}
+
+/* 29/12: ảnh app 3.4.3 (máy tính 1800x1020, điện thoại 640x1262) */
+.lap .kinh{aspect-ratio:1800/1020}
+.dt .kinh{background:#d3d6f3}
+.cot-clip li{grid-template-columns:180px minmax(0,1fr) 190px}
+@media(max-width:734px){.cot-clip li{grid-template-columns:minmax(0,1fr) auto}}
+.dt img.moi{display:block;width:100%;margin:0;padding-top:26px;border-radius:0;box-shadow:none}
