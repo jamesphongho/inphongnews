@@ -86,8 +86,8 @@ Trang của Slack liệt kê đủ quyền gửi tin, tạo kênh, sửa canvas,
 
 1. Vào trang Connectors của Claude, bấm dấu cộng, chọn dịch vụ, bấm Connect.
 2. Đọc màn hình xin quyền của bên kia. Thấy dòng không cần thì dừng.
-3. Mở phần Tool permissions, để nhóm ghi, gửi, xóa ở mức hỏi trước, hoặc chọn Blocked.
-4. Chọn chế độ Manual ở ô chat nếu bạn thấy mục đó. Hội thoại mới có thể mở sẵn ở Auto, lúc đó công cụ để mức hỏi trước vẫn có thể chạy mà không hỏi.
+3. Mở phần Tool permissions, để nhóm ghi, gửi, xóa ở mức Always ask hoặc Needs approval, hoặc chọn Blocked.
+4. Chọn chế độ Manual ở ô chat nếu bạn thấy mục đó. Hội thoại mới có thể mở sẵn ở Auto, lúc đó công cụ để mức Needs approval vẫn có thể chạy mà không hỏi. Muốn nó hỏi cả ở Auto thì chọn Always ask; không phải tài khoản nào cũng có mức này, không thấy thì chọn Blocked.
 
 Muốn thôi, bấm Disconnect ở trang Connectors, rồi gỡ thêm ở phía dịch vụ:
 

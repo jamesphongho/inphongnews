@@ -20,7 +20,7 @@ Có hai chuyện hay bị gộp làm một: máy hiểu câu tả cảnh bằng 
 |---|---|---|---|---|---|
 | [Fotor](https://www.fotor.com/vi/ai-image-generator/) | Chưa thấy hãng ghi | 8 ảnh đầu, điểm danh được thêm | Pro 8,99 USD/tháng | Phải điểm danh mới có thêm lượt | Có, ghi đích danh |
 | [Canva](https://www.canva.com/vi_vn/tao-anh-ai/) | Chưa thấy hãng ghi | Có hạn mức tháng, không công bố số ảnh | Pro 150.000 ₫/tháng | Không bảo đảm ảnh chỉ mình bạn có | Có, ghi đích danh |
-| [Gemini](https://gemini.google/vn/overview/image-generation/?hl=vi) | Tiếng Việt thuộc nhóm nên dùng | Có hạn mức, không công bố số ảnh | AI Plus 132.000 ₫/tháng | Ảnh tải về cỡ 1K, chữ nhỏ dễ nhòe | Có, ghi mọi ngôn ngữ |
+| [Gemini](https://gemini.google/vn/overview/image-generation/?hl=vi) | Tiếng Việt thuộc nhóm nên dùng | Có hạn mức, không công bố số ảnh | AI Plus 132.000 ₫/tháng | Ảnh có dấu nhìn thấy, tải về cỡ 1K | Có, ghi mọi ngôn ngữ |
 | [Bing Image Creator](https://www.bing.com/images/create/ai-image-generator) | Chưa thấy hãng ghi | 10 lượt nhanh, chế độ Chuẩn không giới hạn | Không thấy gói trả tiền | Điều khoản ghi để giải trí | Ghi hơn 100 ngôn ngữ |
 | [ChatGPT](https://chatgpt.com/vi-VN/pricing/) | Chưa thấy hãng ghi | Có giới hạn, không công bố số ảnh | Go 132.000 ₫/tháng | Hết lượt phải chờ | Chưa thấy ghi cho phần ảnh |
 | [Krea](https://www.krea.ai/pricing) | Chưa thấy hãng ghi | 100 đơn vị/ngày, nạp lại mỗi ngày | Basic 9 USD/tháng | Ảnh miễn phí không được dùng bán hàng | Chưa thấy hãng ghi |
@@ -53,7 +53,7 @@ Tạo ảnh xong gõ chữ Việt đè lên ngay trong cùng một trang, dấu 
 
 **Hợp với:** người cần vài chữ Việt trong ảnh.
 
-Trong sáu món, chỉ ở đây In-Phong thấy hãng nhắc đích danh tiếng Việt cho mô hình ảnh: trang cho lập trình viên của Google xếp nó vào nhóm ngôn ngữ nên dùng. Đó là lời khuyên, chưa phải cam kết chữ nào cũng đúng dấu. Google cũng nhận rằng chữ nhỏ và đoạn dài còn kém, hay nhòe ở cỡ 1K, mà 1K lại là cỡ tải về của bản miễn phí. Tạo ảnh cần đăng nhập và đủ 13 tuổi, riêng sửa ảnh và mô hình Nano Banana 3 đòi đủ 18. Ảnh nào cũng có dấu chìm SynthID. Cần cả đoạn chữ dài trên hình thì chọn cách khác.
+Trong sáu món, chỉ ở đây In-Phong thấy hãng nhắc đích danh tiếng Việt cho mô hình ảnh: trang cho lập trình viên của Google xếp nó vào nhóm ngôn ngữ nên dùng. Đó là lời khuyên, chưa phải cam kết chữ nào cũng đúng dấu. Google cũng nhận rằng chữ nhỏ và đoạn dài còn kém, hay nhòe ở cỡ 1K, mà 1K lại là cỡ tải về của bản miễn phí. Tạo ảnh cần đăng nhập và đủ 13 tuổi, riêng sửa ảnh và mô hình Nano Banana 3 đòi đủ 18. Ảnh nào cũng có dấu chìm SynthID. Ở Việt Nam ảnh còn bị đóng dấu nhìn thấy, chỉ gói AI Ultra mới có nút tắt. Cần cả đoạn chữ dài trên hình thì chọn cách khác.
 
 ### Bing Image Creator
 
@@ -116,6 +116,7 @@ Muốn hiểu vì sao máy hay vẽ sai chữ và ngón tay, xem bài [AI tạo 
 - [Canva – Hạn mức AI](https://www.canva.com/help/ai-access/): hạn mức chung theo tháng (xem ngày 01/01/2027).
 - [Canva – Bảng giá](https://www.canva.com/vi_vn/bang-gia/): giá Pro trả tháng (xem ngày 01/01/2027).
 - [Google – Tạo hình ảnh bằng Gemini](https://gemini.google/vn/overview/image-generation/?hl=vi): ngôn ngữ, dấu SynthID (xem ngày 01/01/2027).
+- [Google – Cài đặt hình mờ trong Gemini](https://support.google.com/gemini/answer/17405358?hl=en): dấu nhìn thấy, ai được tắt ở Việt Nam (xem ngày 01/01/2027).
 - [Google – Các gói Gemini](https://gemini.google/vn/subscriptions/?hl=vi): giá AI Plus (xem ngày 01/01/2027).
 - [Google – Trợ giúp tạo ảnh](https://support.google.com/gemini/answer/14286560?hl=vi): độ tuổi, cỡ ảnh tải về (xem ngày 01/01/2027).
 - [Google Cloud – Giới hạn của mô hình ảnh Gemini](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations): danh sách ngôn ngữ nên dùng (xem ngày 01/01/2027).
