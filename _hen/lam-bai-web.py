@@ -366,6 +366,8 @@ td code{overflow-wrap:normal;white-space:nowrap}
 .noi blockquote{margin:0 0 16px;padding:12px 20px;border-left:4px solid var(--xanh);background:var(--o);border-radius:0 18px 18px 0}
 .bang{overflow-x:auto;margin:0 0 18px}.bang table{border-collapse:collapse;width:100%;font-size:16px;background:var(--nen)}
 .bang th,.bang td{border:1px solid var(--ke);padding:8px 12px;text-align:left;vertical-align:top}.bang th{background:var(--o)}
+@media(max-width:760px){.bang:has(th:nth-child(5)) :is(th,td){min-width:132px;padding:7px 10px;font-size:15px}
+.bang:has(th:nth-child(5)) :is(th,td):first-child{position:sticky;left:-1px;z-index:1;min-width:84px;max-width:104px;background:var(--o);box-shadow:inset -1px 0 var(--ke)}}
 code{font-size:.9em;background:var(--o);border-radius:6px;padding:1px 6px;word-break:break-all}
 .nguon{background:var(--o);border-radius:22px;padding:8px 24px 6px;margin:40px 0 0;font-size:15px}
 .nguon h2{font-size:17px;line-height:1.2353;letter-spacing:-.022em;margin:14px 0 8px}
