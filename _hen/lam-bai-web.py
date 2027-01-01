@@ -508,7 +508,7 @@ def trang_bai(b, cac):
         o.append(f'<section class="nguon noi"><h2>Nguồn</h2>\n{md(nguon)[0]}\n</section>\n')
     if ds:
         o.append('<section class="doc-them"><h2>Đọc thêm</h2><ul class="luoi-bai">' + "".join(the_bai(c) for c in ds) + "</ul></section>\n")
-    o.append(f'<div class="cuoi"><p>{DONG_AI}</p><p>Đăng ngày {ngay_vn(b["ngay_dang"])} · Cập nhật ngày {ngay_vn(capnhat)}</p>'
+    o.append(f'<div class="cuoi"><p>{DONG_AI}</p><p>Đăng ngày {ngay_vn(b["ngay_dang"])}' + (f' · Cập nhật ngày {ngay_vn(capnhat)}' if capnhat != b["ngay_dang"] else '') + '</p>'
              f'<p class="moi">Bàn thêm trên Facebook <a href="{FB_TRANG}" target="_blank" rel="noopener">Góc Nhìn In-Phong</a></p></div>\n</main>\n')
     o += [CHAN, JS_CLIP if b.get("youtube") else "", "</body>\n</html>\n"]
     return "".join(o)
